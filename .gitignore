@@ -1,0 +1,20 @@
+# Plan local
+TICKETS.md
+
+# Dependencias
+node_modules
+
+# Compilados
+dist
+dist-ssr
+*.tsbuildinfo
+coverage
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Local
+*.local
+.DS_Store
