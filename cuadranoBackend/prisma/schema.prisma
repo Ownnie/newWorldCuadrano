@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EstadoCaso {
+  OPEN
+  CLOSED
+}
+
+enum AccionCaso {
+  CREATED
+  CLOSED
+  REOPENED
+}
+
+model verificaciones {
+  id                 String             @id @default(uuid())
+  creada_en          DateTime           @default(now())
+  nombre             String
+  archivo_pedidos    String
+  archivo_entregas   String
+  archivo_facturas   String
+  lineas_pedido      lineas_pedido[]
+  lineas_entrega     lineas_entrega[]
+  lineas_factura     lineas_factura[]
+  casos_diferencia   casos_diferencia[]
+}
+
+model lineas_pedido {
+  id                String         @id @default(uuid())
+  verificaciones_id String
+  verificacion      verificaciones @relation(fields: [verificaciones_id], references: [id], onDelete: Cascade)
+  pedido_id         String
+  producto_id       String
+  cantidad          Int
+  fila_csv          Int
+
+  @@unique([verificaciones_id, pedido_id, producto_id])
+}
+
+model lineas_entrega {
+  id                String         @id @default(uuid())
+  verificaciones_id String
+  verificacion      verificaciones @relation(fields: [verificaciones_id], references: [id], onDelete: Cascade)
+  entrega_id        String
+  pedido_id         String
+  producto_id       String
+  cantidad          Int
+  fila_csv          Int
+
+  @@unique([verificaciones_id, entrega_id, pedido_id, producto_id])
+}
+
+model lineas_factura {
+  id                String         @id @default(uuid())
+  verificaciones_id String
+  verificacion      verificaciones @relation(fields: [verificaciones_id], references: [id], onDelete: Cascade)
+  factura_id        String
+  pedido_id         String
+  producto_id       String
+  cantidad          Int
+  fila_csv          Int
+
+  @@unique([verificaciones_id, factura_id, pedido_id, producto_id])
+}
+
+model casos_diferencia {
+  id                  String         @id @default(uuid())
+  verificaciones_id   String
+  verificacion        verificaciones @relation(fields: [verificaciones_id], references: [id], onDelete: Cascade)
+  pedido_id           String
+  producto_id         String
+  cantidad_pedida     Int?
+  cantidad_entregada  Int?
+  cantidad_facturada  Int?
+  motivo              String
+  estado              EstadoCaso
+  version             Int            @default(1)
+  creada_en           DateTime       @default(now())
+  actualizado_en      DateTime       @updatedAt
+  eventos             eventos_caso[]
+
+  @@unique([verificaciones_id, pedido_id, producto_id])
+}
+
+model eventos_caso {
+  id               String           @id @default(uuid())
+  caso_id          String
+  caso             casos_diferencia @relation(fields: [caso_id], references: [id], onDelete: Cascade)
+  accion           AccionCaso
+  estado_anterior  EstadoCaso?
+  estado_nuevo     EstadoCaso
+  explicacion      String?
+  responsable      String
+  creado_en        DateTime         @default(now())
+}
