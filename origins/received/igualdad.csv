@@ -1,0 +1,3 @@
+entrega_id,pedido_id,producto_id,cantidad
+ENT-100,PED-100,PROD-A,10
+ENT-101,PED-100,PROD-B,3
