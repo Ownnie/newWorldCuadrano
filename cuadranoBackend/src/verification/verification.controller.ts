@@ -1,11 +1,11 @@
 import { Controller } from '@nestjs/common';
-import { Get, Param, Body } from '@nestjs/common';
+import { Get, Param, Query } from '@nestjs/common';
 import { VerificationService } from './verification.service.js';
 
-@Controller('verification')
+@Controller('api/verifications')
 export class VerificationController {
 
-    constructor(private readonly verificationService: VerificationService) {}
+  constructor(private readonly verificationService: VerificationService) {}
 
   @Get()
   getVerifications() {
@@ -13,7 +13,13 @@ export class VerificationController {
   }
 
   @Get(':id')
-  getVerification(@Param('id') id: string) {
+  getVerificationbyId(@Param('id') id: string) {
     return this.verificationService.getVerificationById(id);
+  }
+
+  //GET /api/verifications/abc/cases?search=PED&status=OPEN&page=1
+  @Get(':id/cases')
+  getVerificationCases(@Param('id') id: string, @Query() query: { search?: string; status?: string }, @Query('page') page?: string){
+    return this.verificationService.getVerificationCases(id, query, page);
   }
 }

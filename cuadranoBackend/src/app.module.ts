@@ -4,6 +4,8 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { VerificationController } from './verification/verification.controller.js';
 import { VerificationService } from './verification/verification.service.js';
+import { CasesController } from './cases/cases.controller.js';
+import { CasesService } from './cases/cases.service.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -18,7 +20,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       serviceId: 'cuadrano-backend',
     }),
   ],
-  controllers: [AppController, VerificationController],
-  providers: [AppService, VerificationService],
+  controllers: [AppController, VerificationController, CasesController],
+  providers: [AppService, VerificationService, CasesService],
 })
 export class AppModule {}
