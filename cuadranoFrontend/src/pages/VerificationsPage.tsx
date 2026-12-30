@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ApiError, apiGet } from '../api'
 import { Feedback } from '../components/Feedback'
+import { FileChip, PageHeader, primaryButtonClass } from '../components/ui'
 import { formatDate } from '../format'
 import type { Verification } from '../types'
 
@@ -9,6 +10,7 @@ export function VerificationsPage() {
   const [items, setItems] = useState<Verification[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [reloadToken, setReloadToken] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -29,18 +31,36 @@ export function VerificationsPage() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [reloadToken])
 
   if (loading) return <Feedback title="Cargando historial" detail="Estamos consultando las verificaciones." />
-  if (error) return <Feedback title="No se pudo cargar el historial" detail={error} />
+  if (error) {
+    return (
+      <Feedback
+        title="No se pudo cargar el historial"
+        detail={error}
+        tone="alert"
+        action={(
+          <button
+            type="button"
+            onClick={() => {
+              setLoading(true)
+              setError(null)
+              setReloadToken((value) => value + 1)
+            }}
+            className={primaryButtonClass}
+          >
+            Reintentar
+          </button>
+        )}
+      />
+    )
+  }
   if (items.length === 0) {
     return (
       <div className="space-y-4">
         <Feedback title="Todavía no hay verificaciones" detail="Importa pedidos, entregas y facturas para crear la primera." />
-        <Link
-          to="/verifications/new"
-          className="inline-flex rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white"
-        >
+        <Link to="/verifications/new" className={primaryButtonClass}>
           Nueva verificación
         </Link>
       </div>
@@ -49,28 +69,27 @@ export function VerificationsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-accent">Consulta</p>
-          <h2 className="mt-1 text-3xl font-semibold tracking-tight">Historial de verificaciones</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
-            Abre una verificación para revisar las diferencias entre pedidos, entregas y facturas.
-          </p>
-        </div>
-        <Link
-          to="/verifications/new"
-          className="rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white"
-        >
-          Nueva verificación
-        </Link>
-      </div>
+      <PageHeader
+        eyebrow="Consulta"
+        title="Historial de verificaciones"
+        description="Abre una verificación para revisar las diferencias entre pedidos, entregas y facturas."
+        actions={(
+          <Link to="/verifications/new" className={primaryButtonClass}>
+            Nueva verificación
+          </Link>
+        )}
+      />
+
+      <p className="text-sm text-stone-600">
+        {items.length === 1 ? '1 verificación guardada' : `${items.length} verificaciones guardadas`}
+      </p>
 
       <ul className="grid gap-3">
         {items.map((item) => (
           <li key={item.id}>
             <Link
               to={`/verifications/${item.id}`}
-              className="group flex items-center justify-between gap-4 rounded-3xl border border-line bg-panel px-5 py-5 shadow-[0_10px_30px_rgba(28,25,23,0.05)] transition hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-[0_16px_36px_rgba(15,92,76,0.10)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="group flex flex-col gap-4 rounded-[1.75rem] border border-line bg-panel px-5 py-5 shadow-[0_18px_40px_rgba(28,25,23,0.05)] transition hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-[0_20px_44px_rgba(15,92,76,0.10)] sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0">
                 <p className="text-lg font-semibold tracking-tight">{item.nombre}</p>
@@ -81,7 +100,7 @@ export function VerificationsPage() {
                   <FileChip label="Facturas" name={item.archivo_facturas} />
                 </div>
               </div>
-              <span className="shrink-0 rounded-full bg-accent-soft px-3 py-1.5 text-sm font-semibold text-accent transition group-hover:bg-accent group-hover:text-white">
+              <span className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent transition group-hover:bg-accent group-hover:text-white">
                 Ver casos
               </span>
             </Link>
@@ -89,15 +108,5 @@ export function VerificationsPage() {
         ))}
       </ul>
     </div>
-  )
-}
-
-function FileChip({ label, name }: { label: string; name: string }) {
-  return (
-    <span className="rounded-full border border-line bg-paper px-2.5 py-1 text-xs text-stone-600">
-      <span className="font-medium text-ink">{label}</span>
-      {' · '}
-      {name}
-    </span>
   )
 }

@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cuadrano
+          POSTGRES_PASSWORD: cuadrano
+          POSTGRES_DB: cuadrano
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cuadrano -d cuadrano"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://cuadrano:cuadrano@localhost:5432/cuadrano?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build --workspace=@cuadrano/contracts
+      - run: npx prisma generate
+        working-directory: cuadranoBackend
+      - run: npx prisma migrate deploy
+        working-directory: cuadranoBackend
+      - run: npm run lint --workspace=cuadrano-backend
+      - run: npm run lint --workspace=cuadranofrontend
+      - run: npm test --workspace=cuadrano-backend
+      - run: npm test --workspace=cuadranofrontend
+      - run: npm run test:e2e --workspace=cuadrano-backend
+      - run: npm run build --workspace=cuadrano-backend
+      - run: npm run build --workspace=cuadranofrontend
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test

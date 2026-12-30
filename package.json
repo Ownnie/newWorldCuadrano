@@ -8,12 +8,19 @@
     "packages/*"
   ],
   "scripts": {
-    "dev:web": "npm run dev --workspace=web",
-    "dev:api": "npm run dev --workspace=api"
+    "dev:web": "npm run dev --workspace=cuadranofrontend",
+    "dev:api": "npm run start:dev --workspace=cuadrano-backend",
+    "build": "npm run build --workspace=@cuadrano/contracts && npm run build --workspace=cuadrano-backend && npm run build --workspace=cuadranofrontend",
+    "lint": "npm run lint --workspace=cuadrano-backend && npm run lint --workspace=cuadranofrontend",
+    "test": "npm test --workspace=cuadrano-backend && npm test --workspace=cuadranofrontend",
+    "test:e2e": "npm run test:e2e --workspace=cuadrano-backend && playwright test"
   },
   "allowScripts": {
     "prisma@7.10.1": true,
     "@prisma/engines@7.10.1": true,
     "esbuild@0.28.2": true
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
   }
 }

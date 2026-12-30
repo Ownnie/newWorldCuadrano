@@ -41,8 +41,8 @@ async function readError(response: Response, fallback: string) {
   }
 }
 
-export async function apiGet<T>(path: string): Promise<T> {
-  const response = await fetch(path)
+export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await fetch(path, { signal })
   if (!response.ok) {
     const error = await readError(response, 'No se pudo cargar la información.')
     throw new ApiError(response.status, error.message, error.issues)
