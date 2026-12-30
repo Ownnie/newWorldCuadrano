@@ -31,6 +31,8 @@ export type VerificacionesMinAggregateOutputType = {
   archivo_pedidos: string | null
   archivo_entregas: string | null
   archivo_facturas: string | null
+  clave_idempotencia: string | null
+  huella_contenido: string | null
 }
 
 export type VerificacionesMaxAggregateOutputType = {
@@ -40,6 +42,8 @@ export type VerificacionesMaxAggregateOutputType = {
   archivo_pedidos: string | null
   archivo_entregas: string | null
   archivo_facturas: string | null
+  clave_idempotencia: string | null
+  huella_contenido: string | null
 }
 
 export type VerificacionesCountAggregateOutputType = {
@@ -49,6 +53,8 @@ export type VerificacionesCountAggregateOutputType = {
   archivo_pedidos: number
   archivo_entregas: number
   archivo_facturas: number
+  clave_idempotencia: number
+  huella_contenido: number
   _all: number
 }
 
@@ -60,6 +66,8 @@ export type VerificacionesMinAggregateInputType = {
   archivo_pedidos?: true
   archivo_entregas?: true
   archivo_facturas?: true
+  clave_idempotencia?: true
+  huella_contenido?: true
 }
 
 export type VerificacionesMaxAggregateInputType = {
@@ -69,6 +77,8 @@ export type VerificacionesMaxAggregateInputType = {
   archivo_pedidos?: true
   archivo_entregas?: true
   archivo_facturas?: true
+  clave_idempotencia?: true
+  huella_contenido?: true
 }
 
 export type VerificacionesCountAggregateInputType = {
@@ -78,6 +88,8 @@ export type VerificacionesCountAggregateInputType = {
   archivo_pedidos?: true
   archivo_entregas?: true
   archivo_facturas?: true
+  clave_idempotencia?: true
+  huella_contenido?: true
   _all?: true
 }
 
@@ -160,6 +172,8 @@ export type VerificacionesGroupByOutputType = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia: string | null
+  huella_contenido: string | null
   _count: VerificacionesCountAggregateOutputType | null
   _min: VerificacionesMinAggregateOutputType | null
   _max: VerificacionesMaxAggregateOutputType | null
@@ -190,6 +204,8 @@ export type verificacionesWhereInput = {
   archivo_pedidos?: Prisma.StringFilter<"verificaciones"> | string
   archivo_entregas?: Prisma.StringFilter<"verificaciones"> | string
   archivo_facturas?: Prisma.StringFilter<"verificaciones"> | string
+  clave_idempotencia?: Prisma.StringNullableFilter<"verificaciones"> | string | null
+  huella_contenido?: Prisma.StringNullableFilter<"verificaciones"> | string | null
   lineas_pedido?: Prisma.Lineas_pedidoListRelationFilter
   lineas_entrega?: Prisma.Lineas_entregaListRelationFilter
   lineas_factura?: Prisma.Lineas_facturaListRelationFilter
@@ -203,6 +219,8 @@ export type verificacionesOrderByWithRelationInput = {
   archivo_pedidos?: Prisma.SortOrder
   archivo_entregas?: Prisma.SortOrder
   archivo_facturas?: Prisma.SortOrder
+  clave_idempotencia?: Prisma.SortOrderInput | Prisma.SortOrder
+  huella_contenido?: Prisma.SortOrderInput | Prisma.SortOrder
   lineas_pedido?: Prisma.lineas_pedidoOrderByRelationAggregateInput
   lineas_entrega?: Prisma.lineas_entregaOrderByRelationAggregateInput
   lineas_factura?: Prisma.lineas_facturaOrderByRelationAggregateInput
@@ -211,6 +229,7 @@ export type verificacionesOrderByWithRelationInput = {
 
 export type verificacionesWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  clave_idempotencia?: string
   AND?: Prisma.verificacionesWhereInput | Prisma.verificacionesWhereInput[]
   OR?: Prisma.verificacionesWhereInput[]
   NOT?: Prisma.verificacionesWhereInput | Prisma.verificacionesWhereInput[]
@@ -219,11 +238,12 @@ export type verificacionesWhereUniqueInput = Prisma.AtLeast<{
   archivo_pedidos?: Prisma.StringFilter<"verificaciones"> | string
   archivo_entregas?: Prisma.StringFilter<"verificaciones"> | string
   archivo_facturas?: Prisma.StringFilter<"verificaciones"> | string
+  huella_contenido?: Prisma.StringNullableFilter<"verificaciones"> | string | null
   lineas_pedido?: Prisma.Lineas_pedidoListRelationFilter
   lineas_entrega?: Prisma.Lineas_entregaListRelationFilter
   lineas_factura?: Prisma.Lineas_facturaListRelationFilter
   casos_diferencia?: Prisma.Casos_diferenciaListRelationFilter
-}, "id">
+}, "id" | "clave_idempotencia">
 
 export type verificacionesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -232,6 +252,8 @@ export type verificacionesOrderByWithAggregationInput = {
   archivo_pedidos?: Prisma.SortOrder
   archivo_entregas?: Prisma.SortOrder
   archivo_facturas?: Prisma.SortOrder
+  clave_idempotencia?: Prisma.SortOrderInput | Prisma.SortOrder
+  huella_contenido?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.verificacionesCountOrderByAggregateInput
   _max?: Prisma.verificacionesMaxOrderByAggregateInput
   _min?: Prisma.verificacionesMinOrderByAggregateInput
@@ -247,6 +269,8 @@ export type verificacionesScalarWhereWithAggregatesInput = {
   archivo_pedidos?: Prisma.StringWithAggregatesFilter<"verificaciones"> | string
   archivo_entregas?: Prisma.StringWithAggregatesFilter<"verificaciones"> | string
   archivo_facturas?: Prisma.StringWithAggregatesFilter<"verificaciones"> | string
+  clave_idempotencia?: Prisma.StringNullableWithAggregatesFilter<"verificaciones"> | string | null
+  huella_contenido?: Prisma.StringNullableWithAggregatesFilter<"verificaciones"> | string | null
 }
 
 export type verificacionesCreateInput = {
@@ -256,6 +280,8 @@ export type verificacionesCreateInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_pedido?: Prisma.lineas_pedidoCreateNestedManyWithoutVerificacionInput
   lineas_entrega?: Prisma.lineas_entregaCreateNestedManyWithoutVerificacionInput
   lineas_factura?: Prisma.lineas_facturaCreateNestedManyWithoutVerificacionInput
@@ -269,6 +295,8 @@ export type verificacionesUncheckedCreateInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_pedido?: Prisma.lineas_pedidoUncheckedCreateNestedManyWithoutVerificacionInput
   lineas_entrega?: Prisma.lineas_entregaUncheckedCreateNestedManyWithoutVerificacionInput
   lineas_factura?: Prisma.lineas_facturaUncheckedCreateNestedManyWithoutVerificacionInput
@@ -282,6 +310,8 @@ export type verificacionesUpdateInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_pedido?: Prisma.lineas_pedidoUpdateManyWithoutVerificacionNestedInput
   lineas_entrega?: Prisma.lineas_entregaUpdateManyWithoutVerificacionNestedInput
   lineas_factura?: Prisma.lineas_facturaUpdateManyWithoutVerificacionNestedInput
@@ -295,6 +325,8 @@ export type verificacionesUncheckedUpdateInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_pedido?: Prisma.lineas_pedidoUncheckedUpdateManyWithoutVerificacionNestedInput
   lineas_entrega?: Prisma.lineas_entregaUncheckedUpdateManyWithoutVerificacionNestedInput
   lineas_factura?: Prisma.lineas_facturaUncheckedUpdateManyWithoutVerificacionNestedInput
@@ -308,6 +340,8 @@ export type verificacionesCreateManyInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
 }
 
 export type verificacionesUpdateManyMutationInput = {
@@ -317,6 +351,8 @@ export type verificacionesUpdateManyMutationInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type verificacionesUncheckedUpdateManyInput = {
@@ -326,6 +362,8 @@ export type verificacionesUncheckedUpdateManyInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type verificacionesCountOrderByAggregateInput = {
@@ -335,6 +373,8 @@ export type verificacionesCountOrderByAggregateInput = {
   archivo_pedidos?: Prisma.SortOrder
   archivo_entregas?: Prisma.SortOrder
   archivo_facturas?: Prisma.SortOrder
+  clave_idempotencia?: Prisma.SortOrder
+  huella_contenido?: Prisma.SortOrder
 }
 
 export type verificacionesMaxOrderByAggregateInput = {
@@ -344,6 +384,8 @@ export type verificacionesMaxOrderByAggregateInput = {
   archivo_pedidos?: Prisma.SortOrder
   archivo_entregas?: Prisma.SortOrder
   archivo_facturas?: Prisma.SortOrder
+  clave_idempotencia?: Prisma.SortOrder
+  huella_contenido?: Prisma.SortOrder
 }
 
 export type verificacionesMinOrderByAggregateInput = {
@@ -353,6 +395,8 @@ export type verificacionesMinOrderByAggregateInput = {
   archivo_pedidos?: Prisma.SortOrder
   archivo_entregas?: Prisma.SortOrder
   archivo_facturas?: Prisma.SortOrder
+  clave_idempotencia?: Prisma.SortOrder
+  huella_contenido?: Prisma.SortOrder
 }
 
 export type VerificacionesScalarRelationFilter = {
@@ -366,6 +410,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type verificacionesCreateNestedOneWithoutLineas_pedidoInput = {
@@ -431,6 +479,8 @@ export type verificacionesCreateWithoutLineas_pedidoInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_entrega?: Prisma.lineas_entregaCreateNestedManyWithoutVerificacionInput
   lineas_factura?: Prisma.lineas_facturaCreateNestedManyWithoutVerificacionInput
   casos_diferencia?: Prisma.casos_diferenciaCreateNestedManyWithoutVerificacionInput
@@ -443,6 +493,8 @@ export type verificacionesUncheckedCreateWithoutLineas_pedidoInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_entrega?: Prisma.lineas_entregaUncheckedCreateNestedManyWithoutVerificacionInput
   lineas_factura?: Prisma.lineas_facturaUncheckedCreateNestedManyWithoutVerificacionInput
   casos_diferencia?: Prisma.casos_diferenciaUncheckedCreateNestedManyWithoutVerificacionInput
@@ -471,6 +523,8 @@ export type verificacionesUpdateWithoutLineas_pedidoInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_entrega?: Prisma.lineas_entregaUpdateManyWithoutVerificacionNestedInput
   lineas_factura?: Prisma.lineas_facturaUpdateManyWithoutVerificacionNestedInput
   casos_diferencia?: Prisma.casos_diferenciaUpdateManyWithoutVerificacionNestedInput
@@ -483,6 +537,8 @@ export type verificacionesUncheckedUpdateWithoutLineas_pedidoInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_entrega?: Prisma.lineas_entregaUncheckedUpdateManyWithoutVerificacionNestedInput
   lineas_factura?: Prisma.lineas_facturaUncheckedUpdateManyWithoutVerificacionNestedInput
   casos_diferencia?: Prisma.casos_diferenciaUncheckedUpdateManyWithoutVerificacionNestedInput
@@ -495,6 +551,8 @@ export type verificacionesCreateWithoutLineas_entregaInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_pedido?: Prisma.lineas_pedidoCreateNestedManyWithoutVerificacionInput
   lineas_factura?: Prisma.lineas_facturaCreateNestedManyWithoutVerificacionInput
   casos_diferencia?: Prisma.casos_diferenciaCreateNestedManyWithoutVerificacionInput
@@ -507,6 +565,8 @@ export type verificacionesUncheckedCreateWithoutLineas_entregaInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_pedido?: Prisma.lineas_pedidoUncheckedCreateNestedManyWithoutVerificacionInput
   lineas_factura?: Prisma.lineas_facturaUncheckedCreateNestedManyWithoutVerificacionInput
   casos_diferencia?: Prisma.casos_diferenciaUncheckedCreateNestedManyWithoutVerificacionInput
@@ -535,6 +595,8 @@ export type verificacionesUpdateWithoutLineas_entregaInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_pedido?: Prisma.lineas_pedidoUpdateManyWithoutVerificacionNestedInput
   lineas_factura?: Prisma.lineas_facturaUpdateManyWithoutVerificacionNestedInput
   casos_diferencia?: Prisma.casos_diferenciaUpdateManyWithoutVerificacionNestedInput
@@ -547,6 +609,8 @@ export type verificacionesUncheckedUpdateWithoutLineas_entregaInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_pedido?: Prisma.lineas_pedidoUncheckedUpdateManyWithoutVerificacionNestedInput
   lineas_factura?: Prisma.lineas_facturaUncheckedUpdateManyWithoutVerificacionNestedInput
   casos_diferencia?: Prisma.casos_diferenciaUncheckedUpdateManyWithoutVerificacionNestedInput
@@ -559,6 +623,8 @@ export type verificacionesCreateWithoutLineas_facturaInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_pedido?: Prisma.lineas_pedidoCreateNestedManyWithoutVerificacionInput
   lineas_entrega?: Prisma.lineas_entregaCreateNestedManyWithoutVerificacionInput
   casos_diferencia?: Prisma.casos_diferenciaCreateNestedManyWithoutVerificacionInput
@@ -571,6 +637,8 @@ export type verificacionesUncheckedCreateWithoutLineas_facturaInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_pedido?: Prisma.lineas_pedidoUncheckedCreateNestedManyWithoutVerificacionInput
   lineas_entrega?: Prisma.lineas_entregaUncheckedCreateNestedManyWithoutVerificacionInput
   casos_diferencia?: Prisma.casos_diferenciaUncheckedCreateNestedManyWithoutVerificacionInput
@@ -599,6 +667,8 @@ export type verificacionesUpdateWithoutLineas_facturaInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_pedido?: Prisma.lineas_pedidoUpdateManyWithoutVerificacionNestedInput
   lineas_entrega?: Prisma.lineas_entregaUpdateManyWithoutVerificacionNestedInput
   casos_diferencia?: Prisma.casos_diferenciaUpdateManyWithoutVerificacionNestedInput
@@ -611,6 +681,8 @@ export type verificacionesUncheckedUpdateWithoutLineas_facturaInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_pedido?: Prisma.lineas_pedidoUncheckedUpdateManyWithoutVerificacionNestedInput
   lineas_entrega?: Prisma.lineas_entregaUncheckedUpdateManyWithoutVerificacionNestedInput
   casos_diferencia?: Prisma.casos_diferenciaUncheckedUpdateManyWithoutVerificacionNestedInput
@@ -623,6 +695,8 @@ export type verificacionesCreateWithoutCasos_diferenciaInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_pedido?: Prisma.lineas_pedidoCreateNestedManyWithoutVerificacionInput
   lineas_entrega?: Prisma.lineas_entregaCreateNestedManyWithoutVerificacionInput
   lineas_factura?: Prisma.lineas_facturaCreateNestedManyWithoutVerificacionInput
@@ -635,6 +709,8 @@ export type verificacionesUncheckedCreateWithoutCasos_diferenciaInput = {
   archivo_pedidos: string
   archivo_entregas: string
   archivo_facturas: string
+  clave_idempotencia?: string | null
+  huella_contenido?: string | null
   lineas_pedido?: Prisma.lineas_pedidoUncheckedCreateNestedManyWithoutVerificacionInput
   lineas_entrega?: Prisma.lineas_entregaUncheckedCreateNestedManyWithoutVerificacionInput
   lineas_factura?: Prisma.lineas_facturaUncheckedCreateNestedManyWithoutVerificacionInput
@@ -663,6 +739,8 @@ export type verificacionesUpdateWithoutCasos_diferenciaInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_pedido?: Prisma.lineas_pedidoUpdateManyWithoutVerificacionNestedInput
   lineas_entrega?: Prisma.lineas_entregaUpdateManyWithoutVerificacionNestedInput
   lineas_factura?: Prisma.lineas_facturaUpdateManyWithoutVerificacionNestedInput
@@ -675,6 +753,8 @@ export type verificacionesUncheckedUpdateWithoutCasos_diferenciaInput = {
   archivo_pedidos?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_entregas?: Prisma.StringFieldUpdateOperationsInput | string
   archivo_facturas?: Prisma.StringFieldUpdateOperationsInput | string
+  clave_idempotencia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  huella_contenido?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lineas_pedido?: Prisma.lineas_pedidoUncheckedUpdateManyWithoutVerificacionNestedInput
   lineas_entrega?: Prisma.lineas_entregaUncheckedUpdateManyWithoutVerificacionNestedInput
   lineas_factura?: Prisma.lineas_facturaUncheckedUpdateManyWithoutVerificacionNestedInput
@@ -745,6 +825,8 @@ export type verificacionesSelect<ExtArgs extends runtime.Types.Extensions.Intern
   archivo_pedidos?: boolean
   archivo_entregas?: boolean
   archivo_facturas?: boolean
+  clave_idempotencia?: boolean
+  huella_contenido?: boolean
   lineas_pedido?: boolean | Prisma.verificaciones$lineas_pedidoArgs<ExtArgs>
   lineas_entrega?: boolean | Prisma.verificaciones$lineas_entregaArgs<ExtArgs>
   lineas_factura?: boolean | Prisma.verificaciones$lineas_facturaArgs<ExtArgs>
@@ -759,6 +841,8 @@ export type verificacionesSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   archivo_pedidos?: boolean
   archivo_entregas?: boolean
   archivo_facturas?: boolean
+  clave_idempotencia?: boolean
+  huella_contenido?: boolean
 }, ExtArgs["result"]["verificaciones"]>
 
 export type verificacionesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -768,6 +852,8 @@ export type verificacionesSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   archivo_pedidos?: boolean
   archivo_entregas?: boolean
   archivo_facturas?: boolean
+  clave_idempotencia?: boolean
+  huella_contenido?: boolean
 }, ExtArgs["result"]["verificaciones"]>
 
 export type verificacionesSelectScalar = {
@@ -777,9 +863,11 @@ export type verificacionesSelectScalar = {
   archivo_pedidos?: boolean
   archivo_entregas?: boolean
   archivo_facturas?: boolean
+  clave_idempotencia?: boolean
+  huella_contenido?: boolean
 }
 
-export type verificacionesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "creada_en" | "nombre" | "archivo_pedidos" | "archivo_entregas" | "archivo_facturas", ExtArgs["result"]["verificaciones"]>
+export type verificacionesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "creada_en" | "nombre" | "archivo_pedidos" | "archivo_entregas" | "archivo_facturas" | "clave_idempotencia" | "huella_contenido", ExtArgs["result"]["verificaciones"]>
 export type verificacionesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lineas_pedido?: boolean | Prisma.verificaciones$lineas_pedidoArgs<ExtArgs>
   lineas_entrega?: boolean | Prisma.verificaciones$lineas_entregaArgs<ExtArgs>
@@ -805,6 +893,8 @@ export type $verificacionesPayload<ExtArgs extends runtime.Types.Extensions.Inte
     archivo_pedidos: string
     archivo_entregas: string
     archivo_facturas: string
+    clave_idempotencia: string | null
+    huella_contenido: string | null
   }, ExtArgs["result"]["verificaciones"]>
   composites: {}
 }
@@ -1238,6 +1328,8 @@ export interface verificacionesFieldRefs {
   readonly archivo_pedidos: Prisma.FieldRef<"verificaciones", 'String'>
   readonly archivo_entregas: Prisma.FieldRef<"verificaciones", 'String'>
   readonly archivo_facturas: Prisma.FieldRef<"verificaciones", 'String'>
+  readonly clave_idempotencia: Prisma.FieldRef<"verificaciones", 'String'>
+  readonly huella_contenido: Prisma.FieldRef<"verificaciones", 'String'>
 }
     
 

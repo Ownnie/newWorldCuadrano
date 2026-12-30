@@ -19,16 +19,18 @@ enum AccionCaso {
 }
 
 model verificaciones {
-  id                 String             @id @default(uuid())
-  creada_en          DateTime           @default(now())
-  nombre             String
-  archivo_pedidos    String
-  archivo_entregas   String
-  archivo_facturas   String
-  lineas_pedido      lineas_pedido[]
-  lineas_entrega     lineas_entrega[]
-  lineas_factura     lineas_factura[]
-  casos_diferencia   casos_diferencia[]
+  id                   String             @id @default(uuid())
+  creada_en            DateTime           @default(now())
+  nombre               String
+  archivo_pedidos      String
+  archivo_entregas     String
+  archivo_facturas     String
+  clave_idempotencia   String?            @unique
+  huella_contenido     String?
+  lineas_pedido        lineas_pedido[]
+  lineas_entrega       lineas_entrega[]
+  lineas_factura       lineas_factura[]
+  casos_diferencia     casos_diferencia[]
 }
 
 model lineas_pedido {

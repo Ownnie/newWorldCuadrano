@@ -911,7 +911,9 @@ export const VerificacionesScalarFieldEnum = {
   nombre: 'nombre',
   archivo_pedidos: 'archivo_pedidos',
   archivo_entregas: 'archivo_entregas',
-  archivo_facturas: 'archivo_facturas'
+  archivo_facturas: 'archivo_facturas',
+  clave_idempotencia: 'clave_idempotencia',
+  huella_contenido: 'huella_contenido'
 } as const
 
 export type VerificacionesScalarFieldEnum = (typeof VerificacionesScalarFieldEnum)[keyof typeof VerificacionesScalarFieldEnum]

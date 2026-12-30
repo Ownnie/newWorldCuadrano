@@ -7,6 +7,7 @@ import { CaseListResponse } from '@cuadrano/contracts';
 export class VerificationService {
     async getVerifications() {
         return prisma.verificaciones.findMany({
+            omit: { clave_idempotencia: true, huella_contenido: true },
             orderBy: [{ creada_en: 'desc' }, { id: 'asc' }],
         });
     }
@@ -14,6 +15,7 @@ export class VerificationService {
     async getVerificationById(id: string) {
         const verification = await prisma.verificaciones.findUnique({
             where: { id },
+            omit: { clave_idempotencia: true, huella_contenido: true },
             include: {
                 lineas_pedido: true,
                 lineas_entrega: true,

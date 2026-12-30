@@ -1,0 +1,3 @@
+factura_id,pedido_id,producto_id,cantidad
+FAC-100,PED-100,PROD-A,10
+FAC-101,PED-100,PROD-B,3

@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
 import { Feedback } from './components/Feedback'
 import { CaseDetailPage } from './pages/CaseDetailPage'
 import { VerificationDetailPage } from './pages/VerificationDetailPage'
+import { NewVerificationPage } from './pages/NewVerificationPage'
 import { VerificationsPage } from './pages/VerificationsPage'
 
 function App() {
@@ -53,6 +54,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Navigate to="/verifications" replace />} />
             <Route path="/verifications" element={<VerificationsPage />} />
+            <Route path="/verifications/new" element={<NewVerificationPage />} />
             <Route path="/verifications/:id" element={<VerificationDetailPage />} />
             <Route path="/cases/:id" element={<CaseDetailPage />} />
             <Route

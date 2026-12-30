@@ -6,6 +6,7 @@ import { VerificationController } from './verification/verification.controller.j
 import { VerificationService } from './verification/verification.service.js';
 import { CasesController } from './cases/cases.controller.js';
 import { CasesService } from './cases/cases.service.js';
+import { ImportService } from './import/import.service.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -21,6 +22,6 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
   ],
   controllers: [AppController, VerificationController, CasesController],
-  providers: [AppService, VerificationService, CasesService],
+  providers: [AppService, VerificationService, CasesService, ImportService],
 })
 export class AppModule {}

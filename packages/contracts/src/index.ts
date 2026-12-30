@@ -39,5 +39,13 @@ export const caseListResponseSchema = z.object({
 export type CaseListItem = z.infer<typeof caseListItemSchema>;
 export type CaseListResponse = z.infer<typeof caseListResponseSchema>;
 
+export const importIssueSchema = z.object({
+  archivo: z.string(),
+  fila: z.number().int(),
+  campo: z.string(),
+  motivo: z.string(),
+});
+
 export type CloseCaseInput = z.infer<typeof closeCaseSchema>;
 export type ReopenCaseInput = z.infer<typeof reopenCaseSchema>;
+export type ImportIssue = z.infer<typeof importIssueSchema>;

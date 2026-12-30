@@ -34,17 +34,35 @@ export function VerificationsPage() {
   if (loading) return <Feedback title="Cargando historial" detail="Estamos consultando las verificaciones." />
   if (error) return <Feedback title="No se pudo cargar el historial" detail={error} />
   if (items.length === 0) {
-    return <Feedback title="Todavía no hay verificaciones" detail="Cuando exista una verificación, aparecerá en este historial." />
+    return (
+      <div className="space-y-4">
+        <Feedback title="Todavía no hay verificaciones" detail="Importa pedidos, entregas y facturas para crear la primera." />
+        <Link
+          to="/verifications/new"
+          className="inline-flex rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white"
+        >
+          Nueva verificación
+        </Link>
+      </div>
+    )
   }
 
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-sm font-medium text-accent">Consulta</p>
-        <h2 className="mt-1 text-3xl font-semibold tracking-tight">Historial de verificaciones</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
-          Abre una verificación para revisar las diferencias entre pedidos, entregas y facturas.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium text-accent">Consulta</p>
+          <h2 className="mt-1 text-3xl font-semibold tracking-tight">Historial de verificaciones</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
+            Abre una verificación para revisar las diferencias entre pedidos, entregas y facturas.
+          </p>
+        </div>
+        <Link
+          to="/verifications/new"
+          className="rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white"
+        >
+          Nueva verificación
+        </Link>
       </div>
 
       <ul className="grid gap-3">

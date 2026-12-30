@@ -433,10 +433,6 @@ export type NullableEnumEstadoCasoFieldUpdateOperationsInput = {
   set?: $Enums.EstadoCaso | null
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type eventos_casoCreateWithoutCasoInput = {
   id?: string
   accion: $Enums.AccionCaso
