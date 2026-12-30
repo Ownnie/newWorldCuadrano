@@ -8,6 +8,15 @@ export const closeCaseSchema = z.object({
   version: z.number().int().positive(),
 });
 
+export const reopenCaseSchema = z.object({
+  version: z.number().int().positive(),
+  explanation: z
+    .string()
+    .trim()
+    .min(10, 'La explicación debe tener al menos 10 caracteres.')
+    .optional(),
+});
+
 export const caseListItemSchema = z.object({
   id: z.string(),
   pedido_id: z.string(),
@@ -31,3 +40,4 @@ export type CaseListItem = z.infer<typeof caseListItemSchema>;
 export type CaseListResponse = z.infer<typeof caseListResponseSchema>;
 
 export type CloseCaseInput = z.infer<typeof closeCaseSchema>;
+export type ReopenCaseInput = z.infer<typeof reopenCaseSchema>;
