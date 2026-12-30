@@ -9,3 +9,7 @@ export function formatDate(value: string) {
 export function statusLabel(status: 'OPEN' | 'CLOSED') {
   return status === 'OPEN' ? 'Abierto' : 'Cerrado'
 }
+
+export function responsibleLabel(value: string) {
+  return value === 'operador-demo' ? 'Operador de demostración' : value
+}
